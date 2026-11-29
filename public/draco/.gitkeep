@@ -1,0 +1,2 @@
+# Place the Draco decoder files here (draco_decoder.js, draco_wasm_wrapper.js, etc.)
+# so useGLTF.setDecoderPath('/draco/') resolves locally (no CDN).
