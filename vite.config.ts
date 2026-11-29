@@ -4,9 +4,10 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // Vite config for the static portfolio.
-// `base: '/'` because the site is served from a custom domain root on GitHub Pages.
+// A relative base keeps assets working under a GitHub Pages repo subpath
+// (…/Repo-Name/) and at a custom-domain root alike.
 export default defineConfig({
-  base: '/',
+  base: './',
   plugins: [react(), tailwindcss()],
   build: {
     outDir: 'dist',
