@@ -43,12 +43,48 @@ test('contact form succeeds with valid input', async ({ page }) => {
   const form = page.locator('[data-testid="contact-form"]')
   await form.waitFor()
 
+  let submittedPayload: Record<string, unknown> | undefined
+  await page.route('https://api.web3forms.com/submit', async (route) => {
+    submittedPayload = route.request().postDataJSON() as Record<string, unknown>
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: true, message: 'Test submission accepted.' }),
+    })
+  })
+
   await form.locator('#cf-name').fill('QA Tester')
   await form.locator('#cf-email').fill('tester@example.com')
   await form.locator('#cf-message').fill('This is a valid test message long enough to pass validation.')
   await form.getByRole('button', { name: 'Send message' }).click()
 
   await expect(page.getByText('Message sent!')).toBeVisible({ timeout: 10000 })
+  expect(submittedPayload).toMatchObject({
+    access_key: expect.any(String),
+    name: 'QA Tester',
+    email: 'tester@example.com',
+  })
+})
+
+test('contact form shows an error when the provider rejects the message', async ({ page }) => {
+  await page.goto('/#contact')
+  const form = page.locator('[data-testid="contact-form"]')
+  await form.waitFor()
+
+  await page.route('https://api.web3forms.com/submit', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: false, message: 'Rejected.' }),
+    })
+  })
+
+  await form.locator('#cf-name').fill('QA Tester')
+  await form.locator('#cf-email').fill('tester@example.com')
+  await form.locator('#cf-message').fill('This is a valid test message long enough to pass validation.')
+  await form.getByRole('button', { name: 'Send message' }).click()
+
+  await expect(page.getByText('Something went wrong. Please try again.')).toBeVisible()
 })
 
 test('Ask Raj answers a sample question', async ({ page }) => {

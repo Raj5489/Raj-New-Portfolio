@@ -66,8 +66,17 @@ export function ContactForm() {
       const hon =
         (document.getElementById('company_hp') as HTMLInputElement | null)?.value ?? ''
       const data = parsed.data
-      const endpoint = import.meta.env.VITE_FORM_ENDPOINT as string | undefined
+      const endpoint =
+        import.meta.env.VITE_FORM_ENDPOINT || 'https://api.web3forms.com/submit'
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+      if (!accessKey) {
+        setState('error')
+        setSubmitMsg('The contact form is not configured yet. Please try again later.')
+        return
+      }
+
       const payload = {
+        access_key: accessKey,
         name: data.name,
         email: data.email,
         subject: data.subject,
@@ -82,10 +91,10 @@ export function ContactForm() {
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(payload),
         })
-        if (!res.ok) throw new Error('delivery failed')
-      } else {
-        // Simulate until VITE_FORM_ENDPOINT is configured (Phase 5 delivery).
-        await new Promise((r) => setTimeout(r, 900))
+        const response = z.object({ success: z.boolean() }).safeParse(await res.json())
+        if (!res.ok || !response.success || !response.data.success) {
+          throw new Error('delivery failed')
+        }
       }
 
       lastSubmitAt = Date.now()

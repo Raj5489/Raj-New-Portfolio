@@ -46,6 +46,7 @@ jobs:
         run: npm run build
         env:
           VITE_FORM_ENDPOINT: ${{ secrets.VITE_FORM_ENDPOINT }}
+          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium

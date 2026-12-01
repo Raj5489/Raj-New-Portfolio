@@ -76,14 +76,16 @@ whole site updates.
 
 ## Environment variables
 
-Copy `.env.example` to `.env` and fill in:
+For local development, create `.env.local` in the project root:
 
 | Variable | Purpose |
 |---|---|
-| `VITE_FORM_ENDPOINT` | Public form endpoint (Web3Forms / Formspree). Injected at build time. Used in **Phase 5**. |
+| `VITE_FORM_ENDPOINT` | Optional Web3Forms endpoint override; defaults to `https://api.web3forms.com/submit`. |
+| `VITE_WEB3FORMS_ACCESS_KEY` | Web3Forms browser access key required for contact form delivery. |
 | `VITE_CONTACT_EMAIL` | Reply-to email for the form provider (optional). |
 
-Never put a private API key in client code.
+The Web3Forms access key is included in the browser bundle by design. Use only its
+browser-facing access key, never a private/admin credential. Do not commit `.env.local`.
 
 ---
 
@@ -108,9 +110,9 @@ Pages on push to `main`. To go live on your own domain:
 6. Optional: put Cloudflare (free) in front for CDN caching. GitHub Pages limits: ~1 GB
    soft, files < 100 MB, ~100 GB/month bandwidth.
 
-**Form delivery before launch:** set `VITE_FORM_ENDPOINT` as a repository secret/action
-variable so the deployed contact form POSTs to your Web3Forms/Formspree key (the workflow
-injects it into the build).
+**Form delivery before launch:** add `VITE_WEB3FORMS_ACCESS_KEY` under **Settings →
+Secrets and variables → Actions**. The deployment workflow injects it at build time.
+The form shows success only when Web3Forms reports that the submission was accepted.
 
 ---
 
@@ -119,7 +121,7 @@ injects it into the build).
 - **Models** — glTF/GLB files for the 3D world (hero robot, laptop, bug, magnifier,
   checklist, shield, rocket, phone, server rack, database, git nodes, trophy, grad cap,
   globe, camera, paper plane, desk scene…). Or I'll use procedural fallbacks until you add them.
-- **Form key** — Web3Forms or Formspree public key for `VITE_FORM_ENDPOINT`.
+- **Form key** — Web3Forms browser access key for `VITE_WEB3FORMS_ACCESS_KEY`.
 - **Project screenshots** — for the 3D project carousel / cards (optional for now).
 - **Resume PDF** — `public/resume/Raj_Vankar_Resume.pdf`.
 - **Custom domain** — for the `CNAME` and DNS records.
