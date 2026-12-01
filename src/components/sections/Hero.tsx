@@ -1,4 +1,4 @@
-import { identity, summary } from '../../data/portfolio'
+import { identity } from '../../data/portfolio'
 import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
 import { scrollToId } from '../../lib/lenis'
@@ -24,7 +24,7 @@ export function Hero() {
         {identity.role}
       </p>
       <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">
-        {summary}
+        {identity.tagline}
       </p>
 
       <div className="mt-9 flex flex-wrap items-center justify-center gap-3">

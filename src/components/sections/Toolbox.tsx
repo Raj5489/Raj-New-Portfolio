@@ -46,7 +46,7 @@ export function Toolbox() {
       </Reveal>
 
       <Reveal className="mt-10">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {box.map((group) => (
           <Card key={group.category} className="p-5">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">
@@ -54,7 +54,12 @@ export function Toolbox() {
             </h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <Badge key={item} tone="neutral">
+                <Badge
+                  key={item}
+                  tone="neutral"
+                  className="max-w-full"
+                  wrap
+                >
                   {item}
                 </Badge>
               ))}

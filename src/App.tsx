@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { SceneCanvas } from './components/canvas/SceneCanvas'
+import { lazy, Suspense, useRef } from 'react'
+import { ErrorBoundary } from './components/canvas/ErrorBoundary'
 import { Footer } from './components/sections/Footer'
 import { Hero } from './components/sections/Hero'
 import { About } from './components/sections/About'
@@ -19,6 +19,12 @@ import { SectionDots } from './components/ui/SectionDots'
 import { useActiveSection } from './hooks/useActiveSection'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
+const SceneCanvas = lazy(() =>
+  import('./components/canvas/SceneCanvas').then((module) => ({
+    default: module.SceneCanvas,
+  })),
+)
+
 export default function App() {
   const mainRef = useRef<HTMLElement>(null)
   useSmoothScroll()
@@ -31,7 +37,11 @@ export default function App() {
       <Navbar />
 
       {/* Fixed 3D background world (Phase 2). */}
-      <SceneCanvas />
+      <ErrorBoundary>
+        <Suspense fallback={null}>
+          <SceneCanvas />
+        </Suspense>
+      </ErrorBoundary>
 
       <main ref={mainRef} className="relative z-10">
         <Hero />

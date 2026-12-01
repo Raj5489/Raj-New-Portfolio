@@ -8,7 +8,7 @@ interface State {
   hasError: boolean
 }
 
-/** Swallows render errors from dev-only tools so they can never crash the site. */
+/** Keeps failures in the nonessential 3D background from taking down the portfolio. */
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false }
 

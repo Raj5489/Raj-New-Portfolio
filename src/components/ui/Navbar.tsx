@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { clsx } from 'clsx'
 import { identity } from '../../data/portfolio'
 import { navLinks } from '../../data/sections.config'
@@ -9,6 +9,19 @@ import { QualityToggle } from './QualityToggle'
 export function Navbar() {
   const active = useUIStore((s) => s.activeSection)
   const [open, setOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        window.requestAnimationFrame(() => menuButtonRef.current?.focus())
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   const go = (id: string) => {
     setOpen(false)
@@ -69,10 +82,12 @@ export function Navbar() {
 
         {/* Mobile hamburger */}
         <button
+          ref={menuButtonRef}
           type="button"
           className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-white/5 md:hidden cursor-pointer"
-          aria-label="Toggle menu"
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={open}
+          aria-controls="mobile-navigation"
           onClick={() => setOpen((v) => !v)}
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -94,13 +109,17 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-line bg-canvas/95 backdrop-blur-lg md:hidden">
+        <div
+          id="mobile-navigation"
+          className="border-t border-line bg-canvas/95 backdrop-blur-lg md:hidden"
+        >
           <nav className="mx-auto max-w-7xl px-4 py-4 sm:px-6" aria-label="Mobile">
             {navLinks.map((link) => (
               <button
                 key={link.id}
                 type="button"
                 onClick={() => go(link.id)}
+                aria-current={active === link.id ? 'page' : undefined}
                 className={clsx(
                   'block w-full rounded-md px-3 py-2.5 text-left text-sm font-medium cursor-pointer',
                   active === link.id ? 'text-accent' : 'text-muted hover:text-ink',

@@ -59,13 +59,14 @@ export function SceneCanvas() {
   const isMobile = useMediaQuery('(max-width: 640px)')
   const [frameloop, setFrameloop] = useState<'always' | 'never'>('always')
 
-  // Pause rendering while the tab is hidden.
+  // Avoid continuous rendering when the tab is hidden or motion is reduced.
   useEffect(() => {
-    const onVisibility = () =>
-      setFrameloop(document.hidden ? 'never' : 'always')
-    document.addEventListener('visibilitychange', onVisibility)
-    return () => document.removeEventListener('visibilitychange', onVisibility)
-  }, [])
+    const updateFrameloop = () =>
+      setFrameloop(document.hidden || reduced ? 'never' : 'always')
+    updateFrameloop()
+    document.addEventListener('visibilitychange', updateFrameloop)
+    return () => document.removeEventListener('visibilitychange', updateFrameloop)
+  }, [reduced])
 
   // Global pointer/scroll/orientation listeners.
   useEffect(() => initInput(), [])

@@ -7,6 +7,7 @@ interface BadgeProps {
   children: ReactNode
   tone?: BadgeTone
   className?: string
+  wrap?: boolean
 }
 
 const toneClasses: Record<BadgeTone, string> = {
@@ -17,11 +18,12 @@ const toneClasses: Record<BadgeTone, string> = {
   neutral: 'bg-white/5 text-muted border-line',
 }
 
-export function Badge({ children, tone = 'neutral', className }: BadgeProps) {
+export function Badge({ children, tone = 'neutral', className, wrap = false }: BadgeProps) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap',
+        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium',
+        wrap ? 'whitespace-normal break-words' : 'whitespace-nowrap',
         toneClasses[tone],
         className,
       )}

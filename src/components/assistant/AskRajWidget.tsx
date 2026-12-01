@@ -103,7 +103,7 @@ export function AskRajWidget({ variant = 'floating' }: AskRajWidgetProps) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask me anything…"
-            className="flex-1 rounded-lg border border-line bg-panel/60 px-3 py-2 text-sm text-ink placeholder:text-muted/60 outline-none transition-colors focus:border-accent"
+            className="min-w-0 flex-1 rounded-lg border border-line bg-panel/60 px-3 py-2 text-sm text-ink placeholder:text-muted/60 outline-none transition-colors focus:border-accent"
           />
           <button
             type="submit"

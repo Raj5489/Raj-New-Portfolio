@@ -14,7 +14,7 @@ export function Credentials() {
       />
 
       <Reveal>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {/* Education */}
 
         <Card className="p-6">

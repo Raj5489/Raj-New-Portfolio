@@ -131,7 +131,7 @@ export function ContactForm() {
   }
 
   const inputClass = (hasError: boolean) =>
-    `w-full rounded-lg border bg-panel/60 px-4 py-2.5 text-sm text-ink placeholder:text-muted/60 outline-none transition-colors focus:border-accent ${
+    `min-w-0 w-full rounded-lg border bg-panel/60 px-4 py-2.5 text-sm text-ink placeholder:text-muted/60 outline-none transition-colors focus:border-accent ${
       hasError ? 'border-warn' : 'border-line'
     }`
 

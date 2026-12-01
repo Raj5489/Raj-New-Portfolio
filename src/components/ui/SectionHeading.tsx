@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { clsx } from 'clsx'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 interface SectionHeadingProps {
   eyebrow?: string
@@ -16,6 +17,8 @@ export function SectionHeading({
   align = 'center',
   className,
 }: SectionHeadingProps) {
+  const reduced = useReducedMotion()
+
   return (
     <div
       className={clsx(
@@ -26,30 +29,33 @@ export function SectionHeading({
     >
       {eyebrow && (
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={reduced ? false : { opacity: 0, y: 12 }}
+          whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: reduced ? 0 : 0.5 }}
           className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-accent"
         >
           {eyebrow}
         </motion.p>
       )}
       <motion.h2
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={reduced ? false : { opacity: 0, y: 16 }}
+        whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.6 }}
-        transition={{ duration: 0.55, delay: eyebrow ? 0.08 : 0 }}
+        transition={{
+          duration: reduced ? 0 : 0.55,
+          delay: reduced || !eyebrow ? 0 : 0.08,
+        }}
         className="text-3xl font-bold text-ink sm:text-4xl"
       >
         {title}
       </motion.h2>
       {description && (
         <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={reduced ? false : { opacity: 0, y: 14 }}
+          whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.55, delay: 0.14 }}
+          transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : 0.14 }}
           className="mt-3 text-muted leading-relaxed"
         >
           {description}

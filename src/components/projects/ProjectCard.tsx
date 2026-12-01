@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 import type { Project } from '../../data/portfolio'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
 
@@ -11,6 +12,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const ref = useRef<HTMLElement>(null)
+  const reduced = useReducedMotion()
 
   const rx = useMotionValue(0)
   const ry = useMotionValue(0)
@@ -35,13 +37,13 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
   return (
     <motion.article
       ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={resetTilt}
+      onMouseMove={reduced ? undefined : handleMove}
+      onMouseLeave={reduced ? undefined : resetTilt}
       data-cursor="hover"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduced ? false : { opacity: 0, y: 30 }}
+      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.55 }}
+      transition={{ duration: reduced ? 0 : 0.55 }}
       style={{ rotateX: srx, rotateY: sry, transformStyle: 'preserve-3d' }}
       className="glass group flex flex-col overflow-hidden rounded-2xl will-change-transform"
     >

@@ -40,7 +40,7 @@ export function QAMindset() {
         description="Not just clicking buttons — understanding systems, risks and the user behind them."
       />
 
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {pillars.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.08}>
             <Card interactive className="flex flex-col p-6">

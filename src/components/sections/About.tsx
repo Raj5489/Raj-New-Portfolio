@@ -20,7 +20,7 @@ export function About() {
       </Reveal>
 
       <Reveal className="mt-8">
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card className="p-5">
           <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">
             Location

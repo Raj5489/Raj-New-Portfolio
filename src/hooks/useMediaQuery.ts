@@ -5,7 +5,12 @@ import { useEffect, useState } from 'react'
  * SSR-safe (defaults to `false` before mount).
  */
 export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(false)
+  const [matches, setMatches] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia(query).matches,
+  )
 
   useEffect(() => {
     const mql = window.matchMedia(query)

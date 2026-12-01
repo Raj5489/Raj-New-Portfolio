@@ -13,16 +13,21 @@ export function Skills() {
         description="From manual and API testing to the SaaS-specific areas I own every release."
       />
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group, i) => (
-          <Reveal key={group.category} delay={(i % 3) * 0.08}>
-            <Card className="p-5">
+          <Reveal key={group.category} delay={(i % 3) * 0.08} className="min-w-0">
+            <Card className="min-w-0 p-5">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">
                 {group.category}
               </h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <Badge key={item} tone="neutral">
+                  <Badge
+                    key={item}
+                    tone="neutral"
+                    className="max-w-full"
+                    wrap
+                  >
                     {item}
                   </Badge>
                 ))}

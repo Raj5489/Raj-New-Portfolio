@@ -27,6 +27,73 @@ test('section dots navigation is present', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Section navigation' })).toBeVisible()
 })
 
+test('mobile navigation opens, closes on Escape, and follows a section link', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+
+  const toggle = page.locator('header button[aria-controls="mobile-navigation"]')
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+
+  await page.keyboard.press('Escape')
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(toggle).toBeFocused()
+
+  await toggle.click()
+  await page.getByRole('navigation', { name: 'Mobile' }).getByRole('button', { name: 'About' }).click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('page does not overflow a narrow mobile viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 })
+  await page.goto('/')
+  await page.waitForTimeout(1200)
+  const dimensions = await page.evaluate(() => {
+    const viewport = document.documentElement.clientWidth
+    const offenders = [...document.querySelectorAll('body *')]
+      .map((element) => {
+        const rect = element.getBoundingClientRect()
+        return {
+          tag: element.tagName.toLowerCase(),
+          className: typeof element.className === 'string' ? element.className : '',
+          text: element.textContent?.trim().slice(0, 40) ?? '',
+          left: Math.round(rect.left),
+          right: Math.round(rect.right),
+        }
+      })
+      .filter((element) => element.right > viewport + 1)
+      .sort((a, b) => b.right - a.right)
+      .slice(0, 10)
+    return {
+      viewport,
+      innerWidth: window.innerWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      documentWidth: document.documentElement.getBoundingClientRect().width,
+      bodyWidth: document.body.getBoundingClientRect().width,
+      bodyScrollWidth: document.body.scrollWidth,
+      overflowingDescendants: [...document.querySelectorAll('body *')]
+        .map((element) => {
+          const rect = element.getBoundingClientRect()
+          return {
+            tag: element.tagName.toLowerCase(),
+            className: typeof element.className === 'string' ? element.className : '',
+            clientWidth: element.clientWidth,
+            scrollWidth: element.scrollWidth,
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+          }
+        })
+        .filter((element) => element.scrollWidth > element.clientWidth + 1)
+        .sort((a, b) => b.scrollWidth - b.clientWidth - (a.scrollWidth - a.clientWidth))
+        .slice(0, 10),
+      offenders,
+    }
+  })
+  expect(dimensions.scrollWidth, JSON.stringify(dimensions)).toBeLessThanOrEqual(
+    dimensions.viewport,
+  )
+})
+
 test('contact form shows validation errors when submitted empty', async ({ page }) => {
   await page.goto('/#contact')
   const form = page.locator('[data-testid="contact-form"]')
@@ -85,6 +152,27 @@ test('contact form shows an error when the provider rejects the message', async 
   await form.getByRole('button', { name: 'Send message' }).click()
 
   await expect(page.getByText('Something went wrong. Please try again.')).toBeVisible()
+})
+
+test('project modal contains keyboard focus and restores it on close', async ({ page }) => {
+  await page.goto('/#projects')
+
+  const trigger = page.getByRole('button', { name: 'Details' }).first()
+  await trigger.click()
+  const dialog = page.getByRole('dialog')
+  const closeButton = dialog.getByRole('button', { name: 'Close project details' })
+  const sourceLink = dialog.getByRole('link', { name: 'View source on GitHub' })
+
+  await expect(closeButton).toBeFocused()
+  await page.keyboard.press('Shift+Tab')
+  await expect(sourceLink).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(closeButton).toBeFocused()
+  await expect(dialog.getByRole('link', { name: 'Visit live demo' })).toHaveCount(0)
+
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(trigger).toBeFocused()
 })
 
 test('Ask Raj answers a sample question', async ({ page }) => {
