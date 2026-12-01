@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: replace with the live custom domain once DNS is configured.
-Sitemap: https://rajvankar.com/sitemap.xml
+Sitemap: https://rajvankar.co.uk/sitemap.xml
