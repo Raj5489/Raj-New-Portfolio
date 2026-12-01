@@ -14,12 +14,7 @@ const flow = [
 
 export function Toolbox() {
   const box = skillGroups.filter((g) =>
-    [
-      "Tools",
-      "Development Knowledge",
-      "SaaS Areas Tested",
-      "AI-assisted Testing",
-    ].includes(g.category),
+    ["SaaS Areas Tested", "Development Knowledge"].includes(g.category),
   );
 
   return (
