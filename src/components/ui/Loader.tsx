@@ -1,21 +1,24 @@
-import { useEffect, useState } from 'react'
-import { clsx } from 'clsx'
+import { useEffect, useState } from "react";
+import { clsx } from "clsx";
 
 /** Full-screen boot loader that fades out once the app is ready. */
 export function Loader() {
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setVisible(false), 900)
-    return () => window.clearTimeout(t)
-  }, [])
+    const t = window.setTimeout(() => setVisible(false), 900);
+    return () => window.clearTimeout(t);
+  }, []);
 
   return (
     <div
+      role="status"
+      aria-live="polite"
+      aria-label="Loading portfolio"
       aria-hidden={!visible}
       className={clsx(
-        'fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-canvas transition-opacity duration-500',
-        !visible && 'pointer-events-none opacity-0',
+        "fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-canvas transition-opacity duration-500",
+        !visible && "pointer-events-none opacity-0",
       )}
     >
       <div className="relative h-16 w-16">
@@ -28,5 +31,5 @@ export function Loader() {
         Raj Vankar
       </p>
     </div>
-  )
+  );
 }

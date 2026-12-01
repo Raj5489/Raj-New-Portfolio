@@ -1,61 +1,63 @@
-import { useEffect, useId, useRef, useState } from 'react'
-import { clsx } from 'clsx'
-import { askRaj } from '../../lib/fuse'
-import { ChatMessage } from './ChatMessage'
-import { SuggestedQuestions } from './SuggestedQuestions'
+import { useEffect, useId, useRef, useState } from "react";
+import { clsx } from "clsx";
+import { askRaj } from "../../lib/fuse";
+import { ChatMessage } from "./ChatMessage";
+import { SuggestedQuestions } from "./SuggestedQuestions";
 
 interface Message {
-  id: number
-  role: 'user' | 'assistant'
-  text: string
+  id: number;
+  role: "user" | "assistant";
+  text: string;
 }
 
-let nextId = 1
+let nextId = 1;
 
 interface AskRajWidgetProps {
-  variant?: 'floating' | 'inline'
+  variant?: "floating" | "inline";
 }
 
 const GREETING =
-  'Hi! I’m a local assistant that answers only from Raj’s own data. Try a suggested question below, or type your own.'
+  "Hi! I’m a local assistant that answers only from Raj’s own data. Try a suggested question below, or type your own.";
 
-export function AskRajWidget({ variant = 'floating' }: AskRajWidgetProps) {
-  const [open, setOpen] = useState(variant === 'inline')
+export function AskRajWidget({ variant = "floating" }: AskRajWidgetProps) {
+  const [open, setOpen] = useState(variant === "inline");
   const [messages, setMessages] = useState<Message[]>([
-    { id: 0, role: 'assistant', text: GREETING },
-  ])
-  const [input, setInput] = useState('')
-  const [thinking, setThinking] = useState(false)
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const inputId = useId()
+    { id: 0, role: "assistant", text: GREETING },
+  ]);
+  const [input, setInput] = useState("");
+  const [thinking, setThinking] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputId = useId();
 
   useEffect(() => {
-    const el = scrollRef.current
-    if (el) el.scrollTop = el.scrollHeight
-  }, [messages, thinking])
+    const el = scrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages, thinking]);
 
   const send = (raw: string) => {
-    const q = raw.trim()
-    if (!q || thinking) return
-    setMessages((m) => [...m, { id: nextId++, role: 'user', text: q }])
-    setInput('')
-    setThinking(true)
+    const q = raw.trim();
+    if (!q || thinking) return;
+    setMessages((m) => [...m, { id: nextId++, role: "user", text: q }]);
+    setInput("");
+    setThinking(true);
     window.setTimeout(() => {
-      const answer = askRaj(q)
+      const answer = askRaj(q);
       setMessages((m) => [
         ...m,
-        { id: nextId++, role: 'assistant', text: answer },
-      ])
-      setThinking(false)
-    }, 450)
-  }
+        { id: nextId++, role: "assistant", text: answer },
+      ]);
+      setThinking(false);
+    }, 450);
+  };
 
   const panel = (
     <div
-      data-testid={variant === 'inline' ? 'ask-raj-inline' : 'ask-raj-panel'}
+      data-testid={variant === "inline" ? "ask-raj-inline" : "ask-raj-panel"}
       className={clsx(
-        'glass flex flex-col overflow-hidden rounded-2xl',
-        variant === 'inline' ? 'h-[420px]' : 'h-[480px] w-[min(92vw,380px)]',
+        "glass flex flex-col overflow-hidden rounded-2xl",
+        variant === "inline"
+          ? "h-[420px]"
+          : "h-[min(480px,calc(100dvh-7rem))] w-[min(92vw,380px)]",
       )}
     >
       <div className="flex items-center gap-3 border-b border-line px-4 py-3">
@@ -91,8 +93,8 @@ export function AskRajWidget({ variant = 'floating' }: AskRajWidgetProps) {
         <form
           className="mt-3 flex gap-2"
           onSubmit={(e) => {
-            e.preventDefault()
-            send(input)
+            e.preventDefault();
+            send(input);
           }}
         >
           <label htmlFor={inputId} className="sr-only">
@@ -115,28 +117,31 @@ export function AskRajWidget({ variant = 'floating' }: AskRajWidgetProps) {
         </form>
       </div>
     </div>
-  )
+  );
 
-  if (variant === 'inline') {
-    return panel
+  if (variant === "inline") {
+    return panel;
   }
 
   return (
     <>
       {open && (
-        <div data-testid="ask-raj-floating" className="fixed bottom-24 right-5 z-[100]">
+        <div
+          data-testid="ask-raj-floating"
+          className="fixed bottom-24 right-5 z-[100]"
+        >
           {panel}
         </div>
       )}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? 'Close Ask Raj chat' : 'Open Ask Raj chat'}
+        aria-label={open ? "Close Ask Raj chat" : "Open Ask Raj chat"}
         aria-expanded={open}
         className="fixed bottom-5 right-5 z-[100] inline-flex h-14 w-14 items-center justify-center rounded-full bg-accent text-2xl text-canvas shadow-[0_8px_30px_-8px] shadow-accent/70 transition-transform hover:scale-105 cursor-pointer"
       >
-        {open ? '✕' : '🤖'}
+        {open ? "✕" : "🤖"}
       </button>
     </>
-  )
+  );
 }

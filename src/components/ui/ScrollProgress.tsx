@@ -1,12 +1,12 @@
-import { useScrollProgress } from '../../hooks/useScrollProgress'
+import { useScrollProgress } from "../../hooks/useScrollProgress";
 
 /** Thin top progress bar driven by overall scroll progress. */
 export function ScrollProgress() {
-  const { progress } = useScrollProgress()
+  const { progress } = useScrollProgress();
 
   return (
     <div
-      className="fixed inset-x-0 top-0 z-50 h-0.5"
+      className="fixed inset-x-0 top-0 z-[60] h-0.5"
       role="progressbar"
       aria-label="Page scroll progress"
       aria-valuenow={Math.round(progress * 100)}
@@ -18,5 +18,5 @@ export function ScrollProgress() {
         style={{ width: `${progress * 100}%` }}
       />
     </div>
-  )
+  );
 }

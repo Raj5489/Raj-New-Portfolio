@@ -1,77 +1,81 @@
-import { useEffect, useRef } from 'react'
-import { motion } from 'framer-motion'
-import type { Project } from '../../data/portfolio'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { getLenis } from '../../lib/lenis'
-import { Badge } from '../ui/Badge'
+import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import type { Project } from "../../data/portfolio";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { getLenis } from "../../lib/lenis";
+import { Badge } from "../ui/Badge";
 
 interface ProjectModalProps {
-  project: Project | null
-  onClose: () => void
+  project: Project | null;
+  onClose: () => void;
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const reduced = useReducedMotion()
-  const dialogRef = useRef<HTMLDivElement>(null)
-  const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const onCloseRef = useRef(onClose)
-  onCloseRef.current = onClose
+  const reduced = useReducedMotion();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (!project) return
+    if (!project) return;
     const previousFocus =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null
-    const previousOverflow = document.body.style.overflow
-    const lenis = getLenis()
-    document.body.style.overflow = 'hidden'
-    lenis?.stop()
-    closeButtonRef.current?.focus()
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const previousOverflow = document.body.style.overflow;
+    const lenis = getLenis();
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
+    closeButtonRef.current?.focus();
 
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        onCloseRef.current()
-        return
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
       }
-      if (event.key !== 'Tab') return
+      if (event.key !== "Tab") return;
 
-      const dialog = dialogRef.current
+      const dialog = dialogRef.current;
       const focusable = dialog?.querySelectorAll<HTMLElement>(
         'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      )
-      const first = focusable?.item(0)
-      const last = focusable?.item((focusable?.length ?? 0) - 1)
+      );
+      const first = focusable?.item(0);
+      const last = focusable?.item((focusable?.length ?? 0) - 1);
 
       if (!dialog || !first || !last) {
-        event.preventDefault()
-        dialog?.focus()
-        return
+        event.preventDefault();
+        dialog?.focus();
+        return;
       }
 
       if (
         event.shiftKey &&
-        (document.activeElement === first || !dialog.contains(document.activeElement))
+        (document.activeElement === first ||
+          !dialog.contains(document.activeElement))
       ) {
-        event.preventDefault()
-        last.focus()
+        event.preventDefault();
+        last.focus();
       } else if (
         !event.shiftKey &&
-        (document.activeElement === last || !dialog.contains(document.activeElement))
+        (document.activeElement === last ||
+          !dialog.contains(document.activeElement))
       ) {
-        event.preventDefault()
-        first.focus()
+        event.preventDefault();
+        first.focus();
       }
-    }
-    document.addEventListener('keydown', onKey)
+    };
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = previousOverflow
-      lenis?.start()
-      previousFocus?.focus()
-    }
-  }, [project])
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      lenis?.start();
+      previousFocus?.focus();
+    };
+  }, [project]);
 
-  if (!project) return null
+  if (!project) return null;
 
   return (
     <motion.div
@@ -91,9 +95,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       />
 
       <motion.div
-        initial={
-          reduced ? false : { opacity: 0, y: 26, scale: 0.97 }
-        }
+        initial={reduced ? false : { opacity: 0, y: 26, scale: 0.97 }}
         ref={dialogRef}
         tabIndex={-1}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -105,7 +107,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         transition={
           reduced
             ? { duration: 0 }
-            : { type: 'spring', stiffness: 300, damping: 28 }
+            : { type: "spring", stiffness: 300, damping: 28 }
         }
         className="glass relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-6 sm:p-8"
       >
@@ -116,14 +118,25 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           aria-label="Close project details"
           className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/5 hover:text-ink cursor-pointer"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
             <line x1="6" y1="6" x2="18" y2="18" />
             <line x1="18" y1="6" x2="6" y2="18" />
           </svg>
         </button>
 
         <Badge tone="accent">{project.dates}</Badge>
-        <h2 id="project-modal-title" className="mt-3 text-2xl font-bold text-ink">
+        <h2
+          id="project-modal-title"
+          className="mt-3 text-2xl font-bold text-ink break-words"
+        >
           {project.title}
         </h2>
 
@@ -141,8 +154,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </h3>
           <ul className="mt-3 space-y-2">
             {project.bullets.map((b) => (
-              <li key={b} className="flex items-start gap-2.5 text-sm text-ink/90">
-                <span aria-hidden="true" className="mt-0.5 text-accent">•</span>
+              <li
+                key={b}
+                className="flex items-start gap-2.5 text-sm text-ink/90"
+              >
+                <span aria-hidden="true" className="mt-0.5 text-accent">
+                  •
+                </span>
                 <span>{b}</span>
               </li>
             ))}
@@ -180,5 +198,5 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
       </motion.div>
     </motion.div>
-  )
+  );
 }

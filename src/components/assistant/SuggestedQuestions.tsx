@@ -1,13 +1,13 @@
-import { SUGGESTED_QUESTIONS } from '../../lib/fuse'
+import { SUGGESTED_QUESTIONS } from "../../lib/fuse";
 
 interface SuggestedQuestionsProps {
-  onSelect: (question: string) => void
+  onSelect: (question: string) => void;
 }
 
 export function SuggestedQuestions({ onSelect }: SuggestedQuestionsProps) {
   return (
     <div className="flex flex-wrap gap-2">
-      {SUGGESTED_QUESTIONS.slice(0, 4).map((q) => (
+      {SUGGESTED_QUESTIONS.map((q) => (
         <button
           key={q}
           type="button"
@@ -18,5 +18,5 @@ export function SuggestedQuestions({ onSelect }: SuggestedQuestionsProps) {
         </button>
       ))}
     </div>
-  )
+  );
 }

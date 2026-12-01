@@ -1,7 +1,7 @@
-import { identity } from '../../data/portfolio'
-import { Badge } from '../ui/Badge'
-import { Button } from '../ui/Button'
-import { scrollToId } from '../../lib/lenis'
+import { identity } from "../../data/portfolio";
+import { Badge } from "../ui/Badge";
+import { Button } from "../ui/Button";
+import { scrollToId } from "../../lib/lenis";
 
 export function Hero() {
   return (
@@ -28,16 +28,21 @@ export function Hero() {
       </p>
 
       <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-        <Button size="lg" onClick={() => scrollToId('projects')}>
+        <Button size="lg" onClick={() => scrollToId("projects")}>
           View my work
         </Button>
-        <Button size="lg" variant="outline" onClick={() => scrollToId('contact')}>
+        <Button
+          size="lg"
+          variant="outline"
+          onClick={() => scrollToId("contact")}
+        >
           Contact me
         </Button>
+        {/* Use an <a> styled to match the outline Button — nesting <a> inside <button> is invalid HTML */}
         <a
           href={identity.resumePath}
           download
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-line px-6 py-3 text-base font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-line px-6 py-3 text-base font-display font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
         >
           Download resume
         </a>
@@ -71,5 +76,5 @@ export function Hero() {
         </a>
       </div>
     </section>
-  )
+  );
 }
